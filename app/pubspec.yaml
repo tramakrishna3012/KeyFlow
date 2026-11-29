@@ -23,7 +23,7 @@ dependencies:
   http: ^1.2.0
   permission_handler: ^11.3.0
   supabase_flutter: ^2.8.0
-  package_info_plus: ^8.0.0
+  package_info_plus: ^9.0.1
   url_launcher: ^6.3.0
   pointycastle: ^3.9.1
   encrypt: ^5.0.3
