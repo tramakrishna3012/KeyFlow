@@ -9,6 +9,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../config/api_config.dart';
 import '../theme/app_colors.dart';
 
 /// Storage key for persisting the user-dismissed update version.
@@ -40,7 +41,7 @@ class AutoUpdateService {
     String? apiBase,
     http.Client? client,
     FlutterSecureStorage? storage,
-  }) : _apiBase = apiBase ?? 'https://keyflow-dnsd.onrender.com/api/v1',
+  }) : _apiBase = apiBase ?? ApiConfig.apiBase,
        _client = client ?? http.Client(),
        _storage =
            storage ??

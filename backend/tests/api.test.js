@@ -62,7 +62,7 @@ test('1. Health Check Endpoint', async () => {
   const res = await request('/api/health');
   assert.strictEqual(res.status, 200);
   assert.strictEqual(res.body.status, 'healthy');
-  assert.strictEqual(res.body.service, 'Look System API');
+  assert.strictEqual(res.body.service, 'KeyFlow API');
 });
 
 test('2. User Registration & Authentication Flow', async () => {

@@ -55,3 +55,12 @@ backup_*.json
 *.json.bak
 dist/
 web/dist/
+# Build/QA artifacts (keep demo videos in GitHub Releases, not the repo)
+__pycache__/
+*.pyc
+*.log
+*.mp4
+*.webm
+temp_e2e_recordings/
+demo_recordings/
+

@@ -4,6 +4,7 @@ const cors = require('cors');
 const { rateLimiter } = require('./middleware/rateLimiter');
 const { errorHandler } = require('./middleware/errorHandler');
 const { pingDatabase } = require('./services/db');
+const { IS_HOSTED } = require('./config/env');
 
 const authRoutes = require('./routes/authRoutes');
 const activityRoutes = require('./routes/activityRoutes');
@@ -52,9 +53,11 @@ app.use(rateLimiter({ windowMs: 60 * 1000, maxRequests: 200 }));
 // SQLite fallback) is actually reachable right now.
 const healthHandler = async (req, res) => {
   const database = await pingDatabase();
+  // SQLite on a hosted (ephemeral) disk loses all data on restart.
+  database.persistent = database.driver !== 'sqlite' || !IS_HOSTED;
   res.json({
     status: database.connected ? 'healthy' : 'degraded',
-    service: 'Look System API',
+    service: 'KeyFlow API',
     timestamp: new Date().toISOString(),
     version: '1.0.0',
     database

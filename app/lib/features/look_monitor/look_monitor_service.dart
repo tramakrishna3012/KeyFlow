@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../../core/config/api_config.dart';
 import '../../core/services/device_info_service.dart';
 import '../../data/auth_service.dart';
 import 'look_activity_models.dart';
@@ -455,9 +456,7 @@ class LookMonitorService extends ChangeNotifier {
     try {
       final token = AuthService.instance.token;
       if (token != null && token.isNotEmpty) {
-        final url = Uri.parse(
-          'https://keyflow-dnsd.onrender.com/api/v1/activity/batch',
-        );
+        final url = ApiConfig.activityBatch;
         final entries = items
             .map(
               (item) => {

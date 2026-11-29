@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../core/config/api_config.dart';
 import '../core/services/device_info_service.dart';
 import 'auth_service.dart';
 import 'models/history_entry.dart';
@@ -55,9 +56,7 @@ class SyncService {
     try {
       final token = AuthService.instance.token;
       if (token != null && token.isNotEmpty) {
-        final url = Uri.parse(
-          'https://keyflow-dnsd.onrender.com/api/v1/activity/batch',
-        );
+        final url = ApiConfig.activityBatch;
         // Android's CaptureService always sets entry.deviceId to the real device model
         // (via DeviceInfoService), so this keeps that value. iOS's manually-saved
         // snippets leave deviceId null (there is no capture-time device context to

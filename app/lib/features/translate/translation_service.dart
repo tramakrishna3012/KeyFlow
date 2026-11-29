@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../core/config/api_config.dart';
+
 /// Result of a translation request containing translated text and attribution status.
 class TranslationResult {
   const TranslationResult({
@@ -40,7 +42,7 @@ class TranslationException implements Exception {
 /// On-Device & Cloud Relay Translation Service for KeyFlow (Architecture §5, SRS FR-15..18).
 class TranslationService {
   TranslationService({String? relayEndpoint, http.Client? httpClient})
-    : _relayEndpoint = relayEndpoint ?? 'http://localhost:3000/translate',
+    : _relayEndpoint = relayEndpoint ?? ApiConfig.translateRelay,
       _client = httpClient ?? http.Client();
 
   final String _relayEndpoint;
