@@ -49,7 +49,7 @@ jobs:
         # sandbox has no network access to GitHub to look up and verify one for setup-node, so
         # this uses the major-version tag instead. Pin it to a verified SHA to match the rest
         # of this file's convention when you have the chance.
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
           cache: 'npm'
