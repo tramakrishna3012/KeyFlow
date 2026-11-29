@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthResponse;
 
+import '../core/config/api_config.dart';
 import '../core/services/device_info_service.dart';
 import 'models/history_entry.dart';
 import 'models/user_model.dart';
@@ -30,8 +31,7 @@ class AuthService extends ChangeNotifier {
 
   static final AuthService instance = AuthService();
 
-  static const String _defaultApiBase =
-      'https://keyflow-dnsd.onrender.com/api/v1';
+  static const String _defaultApiBase = ApiConfig.apiBase;
   static const String _tokenKey = 'keyflow_jwt_token';
   static const String _userKey = 'keyflow_user_data';
 

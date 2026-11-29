@@ -1,7 +1,7 @@
 {
   "name": "look-system-backend",
   "version": "1.0.0",
-  "description": "Secure, transparent system activity monitoring API for Look System Application",
+  "description": "KeyFlow API: session recovery, typing aggregation and multi-device clipboard sync",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -16,7 +16,7 @@
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.13.1",
-    "sqlite3": "^5.1.7"
+    "sqlite3": "^6.0.1"
   },
   "engines": {
     "node": ">=18.0.0"

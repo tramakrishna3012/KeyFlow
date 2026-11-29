@@ -18,8 +18,18 @@ if (!process.env.JWT_SECRET && process.env.NODE_ENV !== 'production') {
   console.warn('[WARNING] Set JWT_SECRET in .env file for token persistence');
 }
 
+// Hosted environments (Render sets RENDER=true) have ephemeral disks: the SQLite fallback
+// is wiped on every restart/redeploy, so all accounts and data disappear. Make that loud.
+const isHosted = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
+if (isHosted && !process.env.DATABASE_URL) {
+  console.warn('[WARNING] DATABASE_URL is not set: falling back to SQLite on an ephemeral disk.');
+  console.warn('[WARNING] All users and data will be lost on the next restart or deploy.');
+  console.warn('[WARNING] Set DATABASE_URL to a Postgres connection string (e.g. Supabase pooler).');
+}
+
 module.exports = {
   PORT: process.env.PORT || 4000,
+  IS_HOSTED: isHosted,
   JWT_SECRET: jwtSecret,
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '24h',
   MAX_FAILED_LOGIN_ATTEMPTS: 5,

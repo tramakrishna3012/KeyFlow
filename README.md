@@ -16,6 +16,21 @@
 
 ---
 
+## ⚡ At a Glance
+
+**Architecture in two lines:** a Flutter client (Android/iOS/desktop) captures typing sessions and clipboard items locally, encrypts them, and syncs over HTTPS/JWT to a Node.js + Express API backed by PostgreSQL (SQLite for local dev); a React web dashboard on Cloudflare Workers shows synced history in real time, and a stateless relay proxies translation requests.
+
+| | |
+|---|---|
+| **Live web dashboard** | [keyflow.tramakrishna3012.workers.dev](https://keyflow.tramakrishna3012.workers.dev) |
+| **API health** | [keyflow-dnsd.onrender.com/api/v1/health](https://keyflow-dnsd.onrender.com/api/v1/health) (free Render instance; first request after idle can take ~50 s) |
+| **Quality** | CI on every push, 20 backend API tests, `dart analyze` clean, SonarCloud quality gate |
+| **Screenshots** | [`docs/screenshots/`](docs/screenshots/) · QA and security reports in [`docs/reports/`](docs/reports/) |
+
+<p align="center"><img src="docs/screenshots/keyflow_opened_screen.png" alt="KeyFlow mobile sign-in screen" width="260"></p>
+
+**Configuring endpoints:** the Flutter app reads its API and translation-relay URLs at build time, e.g. `flutter run --dart-define=KEYFLOW_API_BASE=https://your-api/api/v1 --dart-define=KEYFLOW_TRANSLATE_RELAY=https://your-relay/translate` (see `app/lib/core/config/api_config.dart`). In production the backend must have `DATABASE_URL` set; without it, it falls back to SQLite on an ephemeral disk and the health endpoint reports `"persistent": false`.
+
 ## 🌟 Key Features & Capabilities
 
 ### 1. Real-Time Session Aggregation & Debouncing Engine
